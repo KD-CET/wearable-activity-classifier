@@ -3,6 +3,8 @@
 *.db-journal
 session_score_*.csv
 link_check_*.csv
+# ...except the ones kept as evidence
+!evidence/**/link_check_*.csv
 data/raw/
 __pycache__/
 *.pyc
@@ -14,5 +16,7 @@ __pycache__/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+*.bbl
+*.blg
 # your own Wi-Fi password: keep a private copy, see README
 link_config.local.h

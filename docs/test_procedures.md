@@ -104,3 +104,20 @@ starts each one, plan written first). Copy `/fusion/S*.csv` from the watch's SD 
 the leave-one-session-out error of wrist-only, thigh-only, one fused model and the watch's
 method (votes averaged) on the same windows, and writes `activity_model_thigh.h` trained on
 your data. Public-data result (selfBACK, 9 people): `evidence/C9_fusion/`.
+
+## Gate 2 PoC – fusion on the prototype (REQ-AC-02, REQ-AC-09)
+
+Question and threshold (written before testing): fused window error ≤ 15 % in every run, and mean
+fused error below mean wrist-only error.
+
+1. Phone hotspot on (2.4 GHz) so the watch stays on one Wi-Fi channel; the Pi is not needed.
+   The watch may show "MQTT no server": recording to the SD card is unaffected.
+2. Strap the thigh unit (battery on) to the front of the thigh; stand still and hold its BOOT 2 s.
+   The watch header must show WRIST+THIGH.
+3. Sit down, start a timer and hold the watch's BOOT 1 s (new SD file). Sit 2 min, walk 2 min,
+   run 2 min, forward. Note the start time and anything unusual.
+4. Repeat for each run. Never remove the SD card while the watch is on: turn it off first.
+5. Copy the run files from /fusion/ and score them:
+   `python training/score_gate2_runs.py run1.csv run2.csv run3.csv --out gate2`
+   Each run is aligned at the stand-up seen in the thigh tilt; 10 s after and 5 s before each
+   change are not scored. Results and the run log: `evidence/gate2/`.

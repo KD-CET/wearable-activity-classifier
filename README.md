@@ -76,6 +76,7 @@ Verdict: conditional pass (threshold met with a 48 % margin on the worst run; fu
 wrist by less than the spread because the thigh model labels running as walking).
 Outcome: integrate with conditions. Paper: [`reports/gate2/`](reports/gate2/); runs and scoring:
 [`evidence/gate2/`](evidence/gate2/).
+Reproduce the scoring: `python training/score_gate2_runs.py evidence/gate2/run*.csv --out gate2`.
 
 ## Repository layout
 
