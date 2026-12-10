@@ -53,7 +53,8 @@ activity recognition, sensor fusion, wearable, proof of concept, ESP32
 \section{Introduction and PoC Question}
 \label{sec:intro}
 
-This paper reports evidence on the project proposed on October 23,
+This paper reports proof-of-concept (PoC) evidence on the project
+proposed on October 23,
 2026, \emph{Wearable Lifestyle Activity Classifier with Wireless
 Reporting}~\cite{proposal}. The problem is that adults have no simple
 way to see how much they move during a day (needs N1, N2). The
@@ -71,7 +72,8 @@ data (PAMAP2~\cite{pamap2} for the wrist, HARTH~\cite{harth} for the
 thigh) instead of five volunteers; the instructor allowed outside
 data. Second, the body sensor is on the thigh only; the signed form
 allows chest and/or thigh. Third, the companion computer is a
-Raspberry Pi Zero~2~W running an MQTT broker. We work alone on this
+Raspberry Pi Zero~2~W running a Message Queuing Telemetry Transport
+(MQTT) broker. We work alone on this
 project, so all evidence below is ours.
 
 The Gate~1 report~\cite{gate1} recommended \emph{proceed with
@@ -86,7 +88,8 @@ hardware); the retraining, and conditions 1 and~3, are open.
 
 This PoC was chosen because the top risk in the Gate~1 register is R4:
 a thigh model trained on public data may misclassify on the project's
-own thigh unit. No FMEA was made in Week~7; the FMEA prepared for this
+own thigh unit. No failure modes and effects analysis (FMEA) was made
+in Week~7; the FMEA prepared for this
 paper (Table~\ref{tab:fmea}) ranks the same failure (F1) highest. If
 fusion does not lower the error, the proposal's rule for risk R3 makes
 the wrist alone the primary design.
@@ -116,7 +119,7 @@ recommendation.
 The tested subsystem is the fusion path: the thigh unit and the
 classifier on the watch (Fig.~\ref{fig:arch}, shaded). The watch is a
 Waveshare ESP32-S3-Touch-AMOLED-2.06~\cite{watchwiki} with a QMI8658
-inertial sensor (accelerometer $\pm 8$\,g, gyroscope
+inertial measurement unit (IMU) (accelerometer $\pm 8$\,g, gyroscope
 $\pm 1024$\,$^\circ$/s) sampled at 40\,Hz. Every 1.5\,s (60 samples)
 the watch computes ten orientation-free features (acceleration
 magnitude statistics, jerk, gyroscope statistics, cadence) and runs a
@@ -189,7 +192,7 @@ low-dropout regulator, which supplies the ESP32 with about 2.7 to
 3.2\,V from a 3.7\,V cell (risk R8).
 
 \textbf{Changes since the Gate~1 concept.} The thigh unit, powered from
-a USB power bank at Gate~1, now carries a 3.7\,V 1100\,mAh LiPo
+a USB power bank at Gate~1, now carries a 3.7\,V 1100\,mAh lithium-polymer (LiPo) cell
 through a TP4056 charger and a switch (Dec.~4, 2026), and the case
 gained slots for a hook-and-loop strap. The firmware is unchanged from
 tag \texttt{gate1}~\cite{repo}.
@@ -215,7 +218,12 @@ channel so that the thigh link stayed up. Each run was: sit 2\,min,
 walk 2\,min, run 2\,min, walking and running forward, timed with a
 phone timer. Before each run the watch's button was held for 1\,s,
 which opens a new log file on its SD card; the watch writes the three
-labels of every window to it. Runs 1, 2 and 3 started at 16:55, 17:18
+labels of every window to it. Instruments: the watch IMU and the
+MPU-6050 are 16-bit at $\pm 8$\,g (0.24\,mg per count) and about
+$\pm 1000$\,$^\circ$/s (0.03\,$^\circ$/s per count); phases were timed
+with a phone timer (1\,s). The thigh unit ran on its LiPo cell and the
+watch on its internal battery; supply voltages were not measured. All
+runs were indoors, at room temperature (not measured). Runs 1, 2 and 3 started at 16:55, 17:18
 and 17:51 (files S0016, S0002, S0005). In run~1 the walking phase was
 interrupted for about 10\,s to re-tighten the strap. A fourth attempt
 (17:33 to 17:39) produced no file because the SD card had been removed
@@ -383,8 +391,8 @@ are 1 to 10, and a high detection score means hard to detect.
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \caption{FMEA of the tested subsystem, prepared for this paper on
-Dec.~10, 2026 from the Gate~1 risk register; ranked by
-RPN $= S \times O \times D$.}
+Dec.~10, 2026 from the Gate~1 risk register; ranked by risk
+priority number RPN $= S \times O \times D$.}
 \label{tab:fmea}
 \begin{tabular}{p{0.35cm}p{4.25cm}cccrp{0.55cm}}
 \toprule
