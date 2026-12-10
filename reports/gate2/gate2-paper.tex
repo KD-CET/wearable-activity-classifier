@@ -161,9 +161,9 @@ interfaces.
 \draw[->] (sm) -- (rp);
 \draw[->] (rp) -- node[above, font=\tiny]{IF-3} (pi);
 \end{tikzpicture}
-\caption{Architecture as frozen at Gate~1~\cite{gate1}. The shaded
-blocks are the subsystem this PoC tests; the reporting path was tested
-at Gate~1 (claims C3 to C5).}
+\caption{Architecture as frozen at Gate~1~\cite{gate1}: only the
+shaded fusion path is new evidence in this paper; the reporting path
+was tested at Gate~1 (claims C3 to C5).}
 \label{fig:arch}
 \end{figure}
 
@@ -171,7 +171,8 @@ at Gate~1 (claims C3 to C5).}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Interfaces of the tested subsystem.}
+\caption{Interfaces of the tested subsystem; the thigh data reaches the
+watch over one acknowledged ESP-NOW link (IF-2).}
 \label{tab:icd}
 \begin{tabular}{p{0.65cm}p{1.55cm}p{5.35cm}}
 \toprule
@@ -337,16 +338,17 @@ $-2.1 \pm 1.8$ points.
 
 \textbf{Verdict.} Conditional pass. Criterion~1 is met with margin on
 the prototype. Criterion~2 is met on the prototype by less than the
-spread, and clearly on the public data.
+spread, and by 2.1 points on the public data.
 
 % ---------------------------------------------------------------------
 \section{Discussion}
 \label{sec:disc}
 
-\textbf{Prediction versus measurement.} From the public data (test~B)
-and the Gate~1 session on own hardware (fused 4.2\,\% against wrist
-10.8\,\%, one run~\cite{gate1}), we expected fusion to lower the error
-by a few points. On the prototype it lowered it by 0.2 points. The
+\textbf{Prediction versus measurement.} Before the runs, the public
+data (test~B) predicted that fusion would lower the error by
+$2.1 \pm 1.8$ points, and the Gate~1 session on own hardware by 6.6
+points (fused 4.2\,\% against wrist 10.8\,\%, one
+run~\cite{gate1}). On the prototype it lowered it by 0.2 points. The
 difference is the thigh model: on selfBACK it was trained and tested on
 the same kind of sensor, and its error was 3.2\,\%; on the prototype it
 was 36.2\,\%, almost all on running.
@@ -392,7 +394,8 @@ are 1 to 10, and a high detection score means hard to detect.
 \setlength{\tabcolsep}{2.5pt}
 \caption{FMEA of the tested subsystem, prepared for this paper on
 Dec.~10, 2026 from the Gate~1 risk register; ranked by risk
-priority number RPN $= S \times O \times D$.}
+priority number RPN $= S \times O \times D$; the thigh model failure
+(F1) ranks first.}
 \label{tab:fmea}
 \begin{tabular}{p{0.35cm}p{4.25cm}cccrp{0.55cm}}
 \toprule
