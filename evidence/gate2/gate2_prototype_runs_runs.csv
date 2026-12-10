@@ -1,0 +1,4 @@
+run,start_offset_s,windows_in_plan,windows_scored,fusion_active_pct,wrist_err_pct,thigh_err_pct,fused_err_pct,fused_minus_wrist_pct,thigh_i2c_errors
+run1_S0016_2026-12-10_1655.csv,12.75,207,207,100.0,6.28,36.71,7.73,1.45,0
+run2_S0002_2026-12-10_1718.csv,8.25,207,207,100.0,7.25,34.3,6.76,-0.48,0
+run3_S0005_2026-12-10_1751.csv,5.25,207,207,100.0,2.9,37.68,1.45,-1.45,0

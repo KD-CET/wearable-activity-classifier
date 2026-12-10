@@ -1,0 +1,15 @@
+Gate 2 PoC scoring, 3 runs, plan sedentary:120,walking:120,running:120, skip 10 s after and 5 s before each change
+
+run            start+s  scored  fusion%   wrist%   thigh%   fused%     f-w  i2c
+run1_S0016_2026-12-10_1655.csv    12.7     207    100.0      6.3     36.7      7.7     1.4    0
+run2_S0002_2026-12-10_1718.csv     8.2     207    100.0      7.2     34.3      6.8    -0.5    0
+run3_S0005_2026-12-10_1751.csv     5.3     207    100.0      2.9     37.7      1.4    -1.4    0
+
+wrist error  mean 5.5 % +- 2.3 %
+thigh error  mean 36.2 % +- 1.7 %
+fused error  mean 5.3 % +- 3.4 %   (worst run 7.7 %)
+fused - wrist mean -0.2 % +- 1.5 %
+
+Criterion 1 (REQ-AC-02): fused error <= 15 % in every run: PASS
+  margin from the mean +65 %, from the worst run +48 %  [m = (15 - x) / 15 x 100 %]
+Criterion 2 (REQ-AC-09): mean fused error < mean wrist error: PASS (fused lower in 2 of 3 runs)

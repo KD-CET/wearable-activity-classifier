@@ -39,6 +39,7 @@ own threshold; C12 is an observation). Failed and invalid attempts are kept.
 | `C6_memory_footprint/` | Compile results (both partition schemes), exported model, C-vs-Python equivalence check (8,994/8,994 windows) |
 | `C9_fusion/` | Fusion methods compared on selfBACK (9 and 33 people); own-hardware session S0012 and its results |
 | `C14_features/` | Feature separation on PAMAP2 and on the watch (Serial log, figure, numbers) |
+| `gate2/` | Gate 2 PoC: three prototype runs (Dec 10), scoring output, run log |
 | `data_provenance/` | Dataset source, inclusion choices, minutes per activity and wearer |
 | `system_integration/` | First end-to-end run (Nov 14), link-code simulation under loss and outage, 19 automated tests, dashboard renders |
 | `thigh_unit/` | C7/C16 session S0011 and results, C10 screenshots, HARTH thigh results, thigh model results, filter simulation |

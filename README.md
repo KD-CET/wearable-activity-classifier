@@ -62,6 +62,21 @@ Full register: [`evidence/claims_register.csv`](evidence/claims_register.csv) ·
 summary: [`evidence/README.md`](evidence/README.md) ·
 report: [`reports/stage1/`](reports/stage1/)
 
+## Results at Gate 2 (Dec 10, 2026)
+
+PoC question: does averaging the wrist and thigh votes keep the window error at or below 15 %
+(REQ-AC-02) and below the wrist alone (REQ-AC-09)? Three scripted runs on the prototype
+(sit, walk, run, 2 min each, one wearer):
+
+| | Wrist only | Thigh only | Fused |
+|---|---|---|---|
+| Window error, mean ± s (n = 3) | 5.5 ± 2.3 % | 36.2 ± 1.7 % | 5.3 ± 3.4 % (worst 7.7 %) |
+
+Verdict: conditional pass (threshold met with a 48 % margin on the worst run; fusion beats the
+wrist by less than the spread because the thigh model labels running as walking).
+Outcome: integrate with conditions. Paper: [`reports/gate2/`](reports/gate2/); runs and scoring:
+[`evidence/gate2/`](evidence/gate2/).
+
 ## Repository layout
 
 | Folder | Contents |
@@ -70,8 +85,8 @@ report: [`reports/stage1/`](reports/stage1/)
 | `training/` | Training notebook (Colab), the dataset build script, `thigh_model_public.py` (thigh model on public HARTH data), and the fusion checks `selfback_fusion_check.py` / `train_fusion.py` (C9) |
 | `data/` | PAMAP2 wrist data, 9 wearers (CC BY 4.0); download notes for HARTH and selfBACK |
 | `server/` | Receiver, database, dashboards, Pi installer, test and scoring tools, automated tests |
-| `evidence/` | Results, logs and screenshots for claims C1–C16 |
-| `reports/` | Stage 1 report (LaTeX source and PDF) and the proposal |
+| `evidence/` | Results, logs and screenshots for claims C1–C16, and the Gate 2 runs |
+| `reports/` | Gate 2 paper and Stage 1 report (LaTeX source and PDF), and the proposal |
 | `docs/` | Setup and operation guide; test procedures |
 
 ## Rebuild
